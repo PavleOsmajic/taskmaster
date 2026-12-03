@@ -152,8 +152,23 @@
     };
   }
 
+  /* Opening saved data can hang, for example while OneDrive is still syncing the data file, or when Chrome's saved
+     folder access gets stuck. Rather than a blank page, say what's happening, and after a while offer a way out. */
+  const SLOW_MS = 8000;
+  function showOpening() {
+    screen(`<div id="booting"><div class="eyebrow">Just a moment</div><h1>Opening your <em>tasks</em></h1><p>Taskmaster is reading your saved data.</p></div>`);
+    setTimeout(() => {
+      if (!$('#booting')) return; // it opened fine
+      screen(`<div id="booting"><div class="eyebrow">Still opening</div><h1>This is taking <em>longer than usual</em></h1>
+        <p>Taskmaster is still waiting to read your saved data. This can happen while OneDrive or another sync app is still downloading or syncing your data folder, or when Chrome's saved access to the folder gets stuck.</p>
+        <p>Try closing every Taskmaster tab, quitting Chrome completely, and opening Taskmaster again. Nothing has been changed.</p>
+        <div class="modal-acts wrap"><button class="btn" data-act="changeStorage">Choose where my data is</button><button class="btn primary" data-act="reloadApp">Try again</button></div></div>`);
+    }, SLOW_MS);
+  }
+
   async function init() {
     const mode = S.getMode();
+    if (mode === 'folder') showOpening();
     try {
       if (mode === 'browser') { await adopt(S.createBrowserStore(), 'browser'); return; }
       if (mode === 'folder') {

@@ -29,7 +29,7 @@ ${read('styles.css')}
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><p style="font:15px/1.5 Poppins,Arial,sans-serif;color:#6b7378;margin:48px">Opening Taskmaster…</p></div>
 <div id="modalRoot"></div>
 <noscript>Taskmaster needs JavaScript to run.</noscript>
 <script>
